@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import { workImage } from '../../lib/site'
+
+const works = (await getCollection('works')).sort((a, b) => b.data.date.localeCompare(a.data.date))
+---
+
+<Base title="My works">
+  <section class="works">
+    <h1>Works</h1>
+    <div class="worklist">
+      {works.map((w) => (
+        <article>
+          <a href={`/works/${w.id}/`}>
+            <div class="imgwrap">
+              <img src={workImage(w.data.image)} alt={`${w.data.title}のサムネイル`} loading="lazy" />
+            </div>
+            <div class="postinfo">
+              <p>{w.data.title}</p>
+              <p>{w.data.tags.split(' ').filter(Boolean).slice(0, 3).map((t) => <span class="tag">{t} </span>)}</p>
+              <p><span>{w.data.date}</span></p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .works h1 { padding: 3rem 1rem; }
+  .worklist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2%; }
+  .worklist a { position: relative; display: block; }
+  .imgwrap { overflow: hidden; border-radius: 2rem; box-shadow: 20px 20px 60px var(--shadow-color); aspect-ratio: 1 / 1; }
+  .imgwrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.1);
+    transition: filter 0.5s cubic-bezier(0.2, 0.005, 0.155, 0.91), transform 0.5s cubic-bezier(0.2, 0.005, 0.155, 0.91);
+  }
+  .postinfo {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 0.8em 2em;
+    text-align: right;
+    border-radius: 2rem 0 1.8rem 0;
+    line-height: 1.2rem;
+    transition: background-color 0.5s cubic-bezier(0.2, 0.005, 0.155, 0.91);
+  }
+  .postinfo p, .postinfo span { font-weight: 700; opacity: 0; transition: opacity 0.5s; line-height: 1.4; }
+  .postinfo span { font-size: 0.7em; }
+  .worklist a:hover img, .worklist a:focus-visible img { filter: blur(2px); transform: scale(1.03); }
+  .worklist a:hover .postinfo, .worklist a:focus-visible .postinfo { background-color: var(--bg-color); }
+  .worklist a:hover .postinfo :is(p, span), .worklist a:focus-visible .postinfo :is(p, span) { opacity: 1; }
+
+  @media (max-width: 764px) {
+    .worklist { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; }
+    .imgwrap { border-radius: 7%; }
+    .imgwrap img { transform: scale(1.03); }
+    .postinfo { position: static; text-align: center; padding: 0.6em 0.2em; }
+    .postinfo p, .postinfo span { opacity: 1; }
+  }
+</style>

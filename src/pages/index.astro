@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import { siteName, links } from '../lib/site'
+---
+
+<Base>
+  <section class="logo">
+    <svg viewBox="0 0 1855.94 426.66" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={siteName}>
+      <path d="m16.11,398.06c33.43-45.45,85.95-154.98,126.84-215.78,15.69-23.32,104.32-152.97,148.24-160.91,43.92-7.94,124.57,23.24,124.57,23.24,0,0-39.42,25.59-43.56,34.98-4.13,9.39.28,112.78-41.09,163s-194.98,158.47-194.98,158.47l56.92-38.99s46,.22,63,0c100.74-1.29,205.64-93.64,207-95,31-31,116-118,142.68-143.74,46.93-45.29,139-120,175-100s37,54,29,72c-27.95,62.89-116,79-116,79,0,0,55-3,77,12s54,147-49,192c-43.46,18.99-105.13,36-113.56,0s210.73-108.17,250.34-135.1c25-17,37-25,69-55,30.48-28.57,114-137,157-101s13.57,84-12.21,116-144.79,196-144.79,196c0,0,205-251,236-287s97.67-91.18,145-58c87,61-81.23,209.06-106,271-8,20-12,70,30,71,20.02.48,65-19,113-49,41.96-22.57,55-30,101-53,59.23-29.61,173.74-60.04,224-95,92-64,68.02-178.38-42-177-240,3-208.5,358.49,40,361,99,1,172-45,172-45" />
+    </svg>
+    <div class="scroll-down" aria-hidden="true"></div>
+  </section>
+
+  <section class="about">
+    <h2>About me</h2>
+    <img src="/img/icon.png" alt="" width="400" height="400" />
+    <div class="about-body">
+      <div class="name">
+        <h3>{siteName}</h3>
+        {links.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.label}>
+            <Icon name={l.label as 'GitHub' | 'Zenn' | 'X' | 'Bluesky'} />
+          </a>
+        ))}
+      </div>
+      <p>いろいろなことを少しずつやっています。</p>
+      <p>I'm dabbling in various things and exploring a range of skills bit by bit.</p>
+      <a class="linkarrow" href="/about/">もっと知りたい / Explore further</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .logo { padding: 5em 0; display: flex; flex-direction: column; gap: 4em; min-height: 70vh; justify-content: center; max-width: 65%; margin: 0 auto !important; }
+  .logo svg {
+    height: 5.5em;
+    width: 100%;
+    fill: none;
+    stroke: var(--main-color);
+    stroke-width: 30px;
+    stroke-dasharray: 5920;
+    animation: hello 5s cubic-bezier(0.31, 0.005, 0, 1);
+  }
+  @keyframes hello { from { stroke-dashoffset: 5920; } to { stroke-dashoffset: 0; } }
+  .scroll-down {
+    width: 3px;
+    height: 60px;
+    background: var(--main-color);
+    margin: 0 auto;
+    opacity: 0;
+    animation: scrollDown 2s cubic-bezier(0.6, 0, 0, 0.6) 5s infinite;
+  }
+  @keyframes scrollDown {
+    0% { opacity: 1; transform-origin: top; transform: scaleY(0); }
+    49% { opacity: 1; transform-origin: top; transform: scaleY(1); }
+    50% { opacity: 1; transform-origin: bottom; transform: scaleY(1); }
+    100% { opacity: 1; transform-origin: bottom; transform: scaleY(0); }
+  }
+
+  .about { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
+  .about h2 { font-family: var(--display-font); grid-column: 1 / 13; padding: 3rem 1rem; }
+  .about img { grid-column: 1 / 5; width: 100%; border-radius: 50%; box-shadow: 20px 20px 60px var(--shadow-color); }
+  .about-body { grid-column: 6 / 13; display: flex; flex-direction: column; gap: 2.5rem; min-width: 0; }
+  .about-body p { line-height: 1.5em; }
+  .name { width: 100%; border-bottom: 0.3em solid var(--main-color); display: flex; align-items: flex-end; justify-content: flex-end; gap: 0.6rem; padding-bottom: 0.4rem; }
+  .name h3 { margin-right: auto; }
+  .name a { height: 1.7rem; display: flex; align-items: flex-end; }
+  .name :global(svg) { height: 1.5rem; width: 1.8rem; fill: var(--text-color); transition: fill 0.5s; }
+  .name a:hover :global(svg) { fill: var(--main-color); }
+
+  @media (max-width: 764px) {
+    .logo { max-width: 90%; min-height: 55vh; }
+    .about img { grid-column: 3 / 11; }
+    .about-body { grid-column: 1 / 13; margin-top: 3em; }
+    .name :global(svg) { height: 1.1rem; width: 1.4rem; }
+  }
+</style>

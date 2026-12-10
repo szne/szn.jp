@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro'
+import { links } from '../lib/site'
+---
+
+<Base title="About">
+  <section class="about">
+    <h1>About me</h1>
+    <img src="/img/header_with_pic.png" alt="" width="3000" height="1000" />
+    <div class="content">
+      <h2>About suzune</h2>
+      <p>はじめまして、suzune（旧 szne）と申します。デザイン、フロントエンド開発、映像作成を少しだけ経験しています。Illustratorを使って簡単なロゴデザインを作成するのが得意です。</p>
+      <hr />
+      <p>Hello, I'm suzune (formerly szne). I have some experience in design, front-end development, and video creation. I specialize in creating simple logo designs using Illustrator.</p>
+      <h2>Links and contacts</h2>
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}: {l.handle}</a></li>
+        ))}
+        <li>Mail: hi@szn.jp</li>
+      </ul>
+      <h2>Tips</h2>
+      <p>名前について：短いドメインに憧れて取得した"szn.jp"が由来です。もともとは szne と書いて、自分では「すずね」と呼んでいました。いまはその読みのまま suzune と名乗っています。</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about h1 { padding: 3rem 1rem; }
+  .about > img { border-radius: 1rem; margin: auto; width: 100%; }
+</style>

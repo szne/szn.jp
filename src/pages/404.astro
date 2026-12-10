@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro'
+
+const messages = [
+  "Oops! The page you're looking for is not here.",
+  "Page not found. Maybe it's on vacation?",
+  'Lost in the digital wilderness. Seek and you shall find!',
+  'Sorry, the page is on coffee break. ☕️',
+]
+---
+
+<Base title="Not found">
+  <section class="msg">
+    <h3>404</h3>
+    <p data-msg>{messages[0]}</p>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ messages }}>
+  document.querySelector('[data-msg]').textContent = messages[Math.floor(Math.random() * messages.length)]
+</script>
+
+<style>
+  .msg { padding: 2em; min-height: 60vh; display: flex; align-items: center; justify-content: center; }
+  .msg h3, .msg p { padding: 30px; }
+  .msg h3 { border-right: 2px solid var(--main-color); }
+  @media (max-width: 764px) {
+    .msg { flex-direction: column; }
+    .msg h3 { border-right: 0; border-bottom: 2px solid var(--main-color); }
+  }
+</style>

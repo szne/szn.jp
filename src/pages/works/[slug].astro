@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import { workImage } from '../../lib/site'
+
+export async function getStaticPaths() {
+  const works = await getCollection('works')
+  return works.map((work) => ({ params: { slug: work.id }, props: { work } }))
+}
+
+const { work } = Astro.props
+const { Content } = await render(work)
+const tags = work.data.tags.split(' ').filter(Boolean)
+---
+
+<Base title={work.data.title} description={work.data.description}>
+  <div class="titlewrap">
+    <img class="titleimage" src={workImage(work.data.image)} alt={`${work.data.title}のサムネイル`} />
+    <div class="titleinfo">
+      <h1>{work.data.title}</h1>
+      <div>
+        <p><span>{work.data.date}</span></p>
+        <p>{tags.map((t) => <span>{t} </span>)}</p>
+      </div>
+    </div>
+  </div>
+  <article class="content">
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .titlewrap { padding: 3rem 1rem 0; position: relative; margin-bottom: 1rem; }
+  .titleimage { border-radius: 2rem; box-shadow: 20px 20px 60px var(--shadow-color); width: 100%; }
+  .titleinfo {
+    background-color: color-mix(in srgb, var(--bg-color) 90%, transparent);
+    padding: 1rem;
+    position: absolute;
+    bottom: 0;
+    right: 1rem;
+    border-radius: 2rem 0 1.8rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .titleinfo h1 { font-size: 1.6rem; letter-spacing: 0.1rem; padding: 0.6rem 1rem 0.4rem 0; border-right: 1px solid var(--text-color); }
+  .titleinfo span { font-size: 0.85em; letter-spacing: 0.2em; }
+  .titleinfo p { line-height: 1.5; }
+
+  @media (max-width: 764px) {
+    .titlewrap { padding: 2rem 0 0; }
+    .titleimage { border-radius: 1rem 1rem 0 0; }
+    .titleinfo { position: static; border-radius: 0 0 1rem 1rem; box-shadow: 20px 20px 60px var(--shadow-color); }
+    .titleinfo h1 { font-size: 1.3rem; border-right-width: 2px; }
+  }
+</style>
