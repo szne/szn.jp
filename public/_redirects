@@ -1,9 +1,12 @@
-# Hieda moved to its own subdomain on 2026-12-10.
-# These URLs are registered in App Store Connect, so keep them permanently.
-/hieda                https://hieda.szn.jp/          301
-/hieda/               https://hieda.szn.jp/          301
-/hieda/privacy        https://hieda.szn.jp/privacy/  301
-/hieda/privacy/       https://hieda.szn.jp/privacy/  301
-/hieda-icon.png       https://hieda.szn.jp/icon.png  301
+# Legacy app links used in earlier releases and listings.
+/hieda                https://soranda.szn.jp/          301
+/hieda/               https://soranda.szn.jp/          301
+/hieda/privacy        https://soranda.szn.jp/privacy/  301
+/hieda/privacy/       https://soranda.szn.jp/privacy/  301
+/hieda-icon.png       https://soranda.szn.jp/icon.png  301
+
+/works/hieda          /works/soranda/  301
+/works/hieda/         /works/soranda/  301
+/works/hieda/*        /works/soranda/:splat  301
 
 # Short links: /<slug>  <target>  302

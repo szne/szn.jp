@@ -1,6 +1,6 @@
 {
   // Static assets only: no Worker script runs, Cloudflare serves dist/ as files.
-  // _redirects (Hieda moved to hieda.szn.jp, short links) and _headers live in public/.
+  // _redirects (legacy app URLs and short links) and _headers live in public/.
   "name": "szn-jp",
   "compatibility_date": "2026-12-01",
   "assets": {
