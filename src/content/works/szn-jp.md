@@ -1,5 +1,5 @@
 ---
-title: "szn.jp"
+title: "szn.jp（旧）"
 description: 'szne のホームページ'
 image: 'szn-jp/header.png'
 date: '2024-03-07'
@@ -17,8 +17,6 @@ szne のホームページです。
 私のポートフォリオサイト兼next.js練習用に作成したサイトです。
 CSSフレームワークはよくわからなかったので使いませんでした、、
 デザインは昔作ったサイトを参考にしつつ、よりモダンなデザインとなるように作成しました。
-
-[ソースコード（GitHub）](https://github.com/szne/szn.jp)
 
 ## こだわったところ
 

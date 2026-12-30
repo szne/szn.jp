@@ -1,0 +1,41 @@
+/* サイト全体の色と文字の土台 */
+/* 色を登録しておくと、変数のまま滑らかに変化させられる */
+@property --bg-color { syntax: '<color>'; inherits: true; initial-value: #79bde9; }
+@property --text-color { syntax: '<color>'; inherits: true; initial-value: #122234; }
+@property --main-color { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+:root {
+  color-scheme: light dark;
+  --bg-color: light-dark(#79bde9, #122234);
+  --text-color: light-dark(#122234, #f5f5f5);
+  --main-color: light-dark(#ffffff, #f3aa56); /* 鳥と止まり木の色 */
+  --card-color: light-dark(#ffffff, #1a2c40);
+  transition: --bg-color 0.6s, --text-color 0.6s, --main-color 0.6s;
+  --display-font: 'Josefin Sans', 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif;
+  --body-font: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --gutter: clamp(20px, 4vw, 64px);
+  --header: 72px;
+}
+/* 作品の区画。地を白（ダークでは一段暗い紺）にして、鳥と線を水色にする */
+:root[data-tone='works'] {
+  --bg-color: light-dark(#eef1f3, #0b1623);
+  --main-color: #79bde9;
+}
+:root.no-fade { transition: none; }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header); }
+body { margin: 0; background: var(--bg-color); color: var(--text-color); font: 400 1rem/1.8 var(--body-font); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--text-color); outline-offset: 4px; }
+
+/* ページを移るときは、前のページと重ねて切り替える（有効にする指定は Site.astro）。鳥は bird.js が別に扱う */
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.28s; }
+/* 配色の切り替えは、押したボタンから円が広がる（bird.js） */
+.is-wiping::view-transition-old(root), .is-wiping::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } }

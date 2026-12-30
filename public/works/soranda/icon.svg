@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="121 31 768 960"><rect x="-500" y="-500" width="2100" height="2100" fill="#d3eedd"/><defs>
+    <linearGradient id="rear" x1="383" y1="310" x2="729" y2="587" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D6F6DB"/>
+      <stop offset="0.48" stop-color="#85D2AD"/>
+      <stop offset="1" stop-color="#43A982"/>
+    </linearGradient>
+    <linearGradient id="front" x1="295" y1="436" x2="638" y2="763" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#48A87B"/>
+      <stop offset="0.5" stop-color="#217D61"/>
+      <stop offset="1" stop-color="#0B443D"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="420" y1="442" x2="485" y2="745" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A4E5BA"/>
+      <stop offset="1" stop-color="#164D45"/>
+    </linearGradient>
+  </defs>
+  
+  <g transform="rotate(-16 549 428)">
+    <rect x="321" y="293" width="456" height="307" rx="66" fill="#12624F" opacity="0.15"/>
+    <rect x="321" y="279" width="456" height="307" rx="66" fill="url(#rear)"/>
+    <rect x="326" y="284" width="446" height="297" rx="61"
+          fill="none" stroke="#F0FFF1" stroke-opacity="0.57" stroke-width="5"/>
+  </g>
+  <g transform="rotate(10 471 589)">
+    <rect x="224" y="452" width="490" height="309" rx="75" fill="#0B443D" opacity="0.13"/>
+    <rect x="233" y="447" width="472" height="309" rx="70" fill="#0D5145"/>
+    <rect x="233" y="428" width="472" height="309" rx="70" fill="url(#front)"/>
+    <rect x="237" y="432" width="464" height="301" rx="66"
+          fill="none" stroke="url(#rim)" stroke-width="5"/>
+  </g></svg>

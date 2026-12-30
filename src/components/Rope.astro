@@ -1,0 +1,40 @@
+---
+// 洗濯ロープ1本。中身は <li> で、1つずつ洗濯ばさみで吊るされる。動きは scripts/clothesline.js
+interface Props {
+  label: string
+  /** ロープの左上に出す見出し */
+  heading?: string
+  /** 鳥がとまりたい左右の位置（0〜1）。吊るしたもののあいだで一番近いところにとまる */
+  at?: number
+}
+const { label, heading, at = 0.64 } = Astro.props
+---
+
+<section class="line" data-line={at} aria-label={label}>
+  {heading && <h2>{heading}</h2>}
+  <svg class="rope" aria-hidden="true"><path /></svg>
+  <ul tabindex="0" aria-label={label}><slot /></ul>
+</section>
+
+<style is:global>
+  /* 洗濯ロープ。線の形と写真の高さは clothesline.js が決める */
+  .line { --rope-top: 170px; --rope: 11px; --card: clamp(200px, 17.5vw, 300px); position: relative; margin-bottom: 9svh; }
+  .line ul.is-held { cursor: grabbing; user-select: none; }
+  .line h2 { position: absolute; left: var(--gutter); top: calc(var(--rope-top) - 3.2rem); font: 700 1.15rem/1.6 var(--display-font); }
+  .rope { position: absolute; inset: 0 0 auto; width: 100%; height: calc(var(--rope-top) + 90px); pointer-events: none; }
+  .rope path { fill: none; stroke: var(--main-color); stroke-width: var(--rope); }
+  .line ul { position: relative; display: flex; gap: clamp(28px, 3.4vw, 72px); padding: calc(var(--rope-top) + 14px) var(--gutter) 80px; overflow: auto hidden; scrollbar-width: none; }
+  .line ul::-webkit-scrollbar { display: none; }
+  .line li:first-child { margin-left: auto; }
+  .line li:last-child { margin-right: auto; }
+  .line li { position: relative; flex: none; width: var(--card); padding: 12px 12px 18px; background: var(--card-color); transform-origin: 50% -14px; }
+  /* 洗濯ばさみ */
+  .line li::before, .line li::after { content: ''; position: absolute; z-index: 1; top: -32px; width: 13px; height: 54px; border-radius: 3px; background: var(--text-color); }
+  .line li::before { left: 16%; }
+  .line li::after { right: 16%; }
+
+  @media (max-width: 764px) {
+    .line { --rope-top: 130px; --rope: 8px; --card: 60vw; margin-bottom: 4svh; }
+    .line ul { gap: 32px; }
+  }
+</style>

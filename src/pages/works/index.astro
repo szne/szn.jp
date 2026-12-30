@@ -1,66 +1,74 @@
 ---
-import { getCollection } from 'astro:content'
-import Base from '../../layouts/Base.astro'
-import { workImage } from '../../lib/site'
+import Site from '../../layouts/Site.astro'
+import Picture from '../../components/Picture.astro'
+import { siteName } from '../../lib/site'
+import { newest } from '../../lib/shelf'
 
-const works = (await getCollection('works')).sort((a, b) => b.data.date.localeCompare(a.data.date))
+const years = [...new Set(newest.map((item) => item.date.slice(0, 4)))]
+  .map((year) => ({ year, items: newest.filter((item) => item.date.startsWith(year)) }))
+const day = (date: string) => date.slice(5).split('-').map(Number).join('.')
+const glyphs = ['、。，．', ...newest.map((i) => i.name)].join('')
 ---
 
-<Base title="My works">
-  <section class="works">
-    <h1>Works</h1>
-    <div class="worklist">
-      {works.map((w) => (
-        <article>
-          <a href={`/works/${w.id}/`}>
-            <div class="imgwrap">
-              <img src={workImage(w.data.image)} alt={`${w.data.title}のサムネイル`} loading="lazy" />
+<Site title="Works" description={`${siteName}が作ったものの一覧`} glyphs={glyphs} tone="works">
+  <main data-tone="works">
+    <h1 data-perch="3" data-at="0.2">Works</h1>
+    {years.map(({ year, items }) => (
+      <section aria-label={`${year}年`}>
+        <h2>{year}</h2>
+        {items.map((item) => (
+          <article>
+            <span class="branch" data-rail="0.84"></span>
+            <time datetime={item.date}>{day(item.date)}</time>
+            <Picture item={item} />
+            <div class="body">
+              <h3><a href={item.href}>{item.name}</a></h3>
+              <p class="note">{item.note}</p>
+              <p>{item.about}</p>
+              {item.links && <p class="links">{item.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
             </div>
-            <div class="postinfo">
-              <p>{w.data.title}</p>
-              <p>{w.data.tags.split(' ').filter(Boolean).slice(0, 3).map((t) => <span class="tag">{t} </span>)}</p>
-              <p><span>{w.data.date}</span></p>
-            </div>
-          </a>
-        </article>
-      ))}
-    </div>
-  </section>
-</Base>
+            <dl>
+              {Object.entries(item.specs).map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+            </dl>
+          </article>
+        ))}
+      </section>
+    ))}
+  </main>
+</Site>
 
 <style>
-  .works h1 { padding: 3rem 1rem; }
-  .worklist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2%; }
-  .worklist a { position: relative; display: block; }
-  .imgwrap { overflow: hidden; border-radius: 2rem; box-shadow: 20px 20px 60px var(--shadow-color); aspect-ratio: 1 / 1; }
-  .imgwrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.1);
-    transition: filter 0.5s cubic-bezier(0.2, 0.005, 0.155, 0.91), transform 0.5s cubic-bezier(0.2, 0.005, 0.155, 0.91);
-  }
-  .postinfo {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    padding: 0.8em 2em;
-    text-align: right;
-    border-radius: 2rem 0 1.8rem 0;
-    line-height: 1.2rem;
-    transition: background-color 0.5s cubic-bezier(0.2, 0.005, 0.155, 0.91);
-  }
-  .postinfo p, .postinfo span { font-weight: 700; opacity: 0; transition: opacity 0.5s; line-height: 1.4; }
-  .postinfo span { font-size: 0.7em; }
-  .worklist a:hover img, .worklist a:focus-visible img { filter: blur(2px); transform: scale(1.03); }
-  .worklist a:hover .postinfo, .worklist a:focus-visible .postinfo { background-color: var(--bg-color); }
-  .worklist a:hover .postinfo :is(p, span), .worklist a:focus-visible .postinfo :is(p, span) { opacity: 1; }
+  h1, h2, h3, time { font-family: var(--display-font); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  h1 { padding: 34svh var(--gutter) 14svh; font-size: min(20vw, 34svh); }
+  h2 { padding: 0 var(--gutter); margin-bottom: 1.5rem; font-size: clamp(3rem, 7vw, 6.5rem); }
+  section { padding-bottom: 8svh; }
 
+  /* 作品1つ分。上の線は枝で、鳥は右端のほうにとまる */
+  article { --card: clamp(150px, 14vw, 220px); position: relative; display: grid; grid-template-columns: 5rem var(--card) minmax(0, 1fr) minmax(0, 17rem); gap: clamp(1.25rem, 3vw, 3rem); align-items: start; padding: calc(7px + 1.75rem) var(--gutter) 6.5rem; }
+  .branch { position: absolute; inset: 0 0 auto var(--gutter); height: 7px; background: var(--main-color); }
+  time { font-size: 1.75rem; }
+  h3 { font-size: clamp(1.75rem, 2.8vw, 2.75rem); overflow-wrap: anywhere; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  .body p { max-width: 34em; margin-top: 0.75rem; text-wrap: pretty; word-break: auto-phrase; }
+  .body .note { margin-top: 0.6rem; font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font: 600 1.05rem/1.6 var(--display-font); }
+  dl { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+  dl div { display: grid; grid-template-columns: 6em 1fr; gap: 0.75rem; }
+  dl div + div { margin-top: 0.4rem; }
+  dd { margin: 0; }
+
+  @media (max-width: 1000px) {
+    article { grid-template-columns: var(--card) minmax(0, 1fr); }
+    time, .body, dl { grid-column: 2; }
+    article > :global(.photo) { grid-column: 1; grid-row: 1 / span 3; }
+    article { row-gap: 1rem; }
+  }
   @media (max-width: 764px) {
-    .worklist { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; }
-    .imgwrap { border-radius: 7%; }
-    .imgwrap img { transform: scale(1.03); }
-    .postinfo { position: static; text-align: center; padding: 0.6em 0.2em; }
-    .postinfo p, .postinfo span { opacity: 1; }
+    h1 { padding-block: 30svh 10svh; }
+    article { --card: 30vw; column-gap: 1.1rem; }
+    dl { grid-column: 1 / -1; }
+    article > :global(.photo) { grid-row: 1 / span 2; }
+    .branch { height: 6px; }
   }
 </style>

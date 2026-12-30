@@ -1,0 +1,25 @@
+---
+import { siteName, links, mail } from '../lib/site'
+---
+
+<footer data-tone="home">
+  <p class="real">Kohei Suzuki</p>
+  <a class="mail" href={`mailto:${mail}`} data-perch="7" data-at="0.6" data-face="left">{mail}</a>
+  <ul>
+    {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    <li><a href="https://suzuk.net">suzuk.net</a></li>
+  </ul>
+  <p class="copy">&copy; 2024–{new Date().getFullYear()} {siteName}</p>
+</footer>
+
+<style>
+  footer { min-height: 90svh; display: flex; flex-direction: column; justify-content: flex-end; font: 600 1.05rem/1.6 var(--display-font); padding: 0 var(--gutter) calc(2rem + env(safe-area-inset-bottom, 0px)); }
+  .mail { font-family: var(--display-font); font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-size: min(18vw, 40svh); text-decoration: none; margin: 0 0 2rem -0.04em; }
+  .real { order: 1; }
+  footer ul { order: 2; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.5rem; }
+  .copy { order: 3; margin-top: 2rem; font-size: 0.9rem; }
+
+  @media (max-width: 764px) {
+    footer { min-height: 80svh; }
+  }
+</style>

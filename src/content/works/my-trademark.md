@@ -1,5 +1,5 @@
 ---
-title: "szne's logo"
+title: "szne's logo（旧）"
 description: 'szne のロゴ（2代目）です。'
 image: 'my-trademark/V3_logo.png'
 date: '2024-02-02'
