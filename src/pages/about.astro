@@ -1,31 +1,80 @@
 ---
-import Base from '../layouts/Base.astro'
-import { links } from '../lib/site'
+import Site from '../layouts/Site.astro'
+import { siteName } from '../lib/site'
+
+// 沿革。上から古い順
+const history = [
+  { when: '2021.5', what: '活動開始', text: 'szn.jp を取得して、szne と名乗りはじめました。最初のロゴは、筆記体の「s」をもじったものです。' },
+  { when: '2024.1', what: '2代目のロゴ', text: '残りの「zne」も作り、没案にしていたスズメをアイコンにしました。' },
+  { when: '2024.1', what: '3代目のロゴ', text: '2日後、「s」もスズメの形に。いまの鳥の元になったロゴです。' },
+  { when: '2026.12', what: 'suzune に', text: 'サイトの名前を、それまでの読みのまま suzune に変えました。' },
+]
+const glyphs = ['沿革名前について', ...history.map((h) => h.what)].join('')
 ---
 
-<Base title="About">
-  <section class="about">
-    <h1>About me</h1>
-    <img src="/img/header_with_pic.png" alt="" width="3000" height="1000" />
-    <div class="content">
-      <h2>About suzune</h2>
-      <p>はじめまして、suzune（旧 szne）と申します。デザイン、フロントエンド開発、映像作成を少しだけ経験しています。Illustratorを使って簡単なロゴデザインを作成するのが得意です。</p>
-      <hr />
-      <p>Hello, I'm suzune (formerly szne). I have some experience in design, front-end development, and video creation. I specialize in creating simple logo designs using Illustrator.</p>
-      <h2>Links and contacts</h2>
-      <ul>
-        {links.map((l) => (
-          <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}: {l.handle}</a></li>
-        ))}
-        <li>Mail: hi@szn.jp</li>
-      </ul>
-      <h2>Tips</h2>
-      <p>名前について：短いドメインに憧れて取得した"szn.jp"が由来です。もともとは szne と書いて、自分では「すずね」と呼んでいました。いまはその読みのまま suzune と名乗っています。</p>
+<Site title="About" description={`${siteName}の自己紹介`} glyphs={glyphs}>
+  <main>
+    <div data-tone="home">
+      <h1 data-perch="4" data-at="0.5" data-face="left">About</h1>
+      <section class="text">
+        <img class="icon" src="/img/sparrow.webp" width="560" height="560" alt="suzuneのアイコン。スズメの絵" />
+        <div>
+          <p>はじめまして、suzune（旧 szne）と申します。デザイン、フロントエンド開発、映像作成を少しだけ経験していて、最近はiPhoneアプリを作っています。Illustratorを使って簡単なロゴデザインを作成するのが得意です。</p>
+          <p lang="en">Hello, I'm suzune (formerly szne). I have some experience in design, front-end development, and video creation. I specialize in creating simple logo designs using Illustrator.</p>
+          <h3>名前について</h3>
+          <p>短いドメインに憧れて取得した「szn.jp」が由来です。もともとは szne と書いて、自分では「すずね」と呼んでいました。いまはその読みのまま suzune と名乗っています。</p>
+        </div>
+      </section>
+      <section class="history">
+        <h2 data-perch="1" data-at="0.5" data-face="left">沿革</h2>
+        <div>
+          <ol>
+            {history.map(({ when, what, text }) => (
+              <li>
+                <div class="when">{when}</div>
+                <h3>{what}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="more"><a href="/works/my-trademark/">ロゴができるまで</a><a href="/works/suzune-2026/">改名とリニューアル</a></p>
+        </div>
+      </section>
     </div>
-  </section>
-</Base>
+  </main>
+</Site>
 
 <style>
-  .about h1 { padding: 3rem 1rem; }
-  .about > img { border-radius: 1rem; margin: auto; width: 100%; }
+  h1, h2, h3, .when { font-family: var(--display-font); font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  h1 { padding: 38svh var(--gutter) 12svh; font-size: min(20vw, 34svh); }
+  h2 { font-size: clamp(3rem, 7vw, 6.5rem); padding: 0 var(--gutter); }
+  h3 { font-size: 1.35rem; line-height: 1.4; }
+  .text { display: grid; grid-template-columns: 2fr 3fr; gap: var(--gutter); align-items: start; padding: 0 var(--gutter) 22svh; }
+  .text > div { grid-column: 2; }
+  .icon { width: min(100%, 15rem); height: auto; border: 7px solid var(--main-color); border-radius: 50%; }
+  .text p { max-width: 38em; text-wrap: pretty; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 2; line-break: strict; word-break: auto-phrase; }
+  .text p + p { margin-top: 1.25em; }
+  .text h3 { margin: 4.5rem 0 0.75rem; }
+  .text [lang='en'] { line-height: 1.7; }
+
+  /* 縦の線に丸を並べる */
+  .history { --dot: 21px; --line: 5px; display: grid; grid-template-columns: 2fr 3fr; gap: var(--gutter); align-items: start; padding: 0 var(--gutter) 18svh; }
+  .history h2 { padding: 0; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { position: relative; padding: 0 0 2.25rem calc(var(--dot) + 1.5rem); }
+  li::before, li:not(:last-child)::after { content: ''; position: absolute; background: var(--main-color); }
+  li::before { top: 0; left: 0; width: var(--dot); height: var(--dot); border-radius: 50%; }
+  li::after { top: calc(var(--dot) / 2); bottom: calc(var(--dot) / -2); left: calc((var(--dot) - var(--line)) / 2); width: var(--line); }
+  .when { font-size: 1.2rem; line-height: var(--dot); padding-top: 0.1em; }
+  .history h3 { margin-top: 0.4rem; }
+  .history p { max-width: 30em; margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.7; text-wrap: pretty; word-break: auto-phrase; }
+  .history .more { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding-left: calc(var(--dot) + 1.5rem); font-weight: 700; }
+
+  @media (max-width: 764px) {
+    h1 { padding-block: 30svh 6svh; }
+    .text { grid-template-columns: 1fr; gap: 1.5rem; padding-bottom: 14svh; }
+    .text > div { grid-column: 1; }
+    .icon { width: 38vw; border-width: 5px; }
+    .history { --dot: 18px; --line: 4px; grid-template-columns: 1fr; }
+  }
 </style>

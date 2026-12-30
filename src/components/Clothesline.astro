@@ -1,0 +1,51 @@
+---
+import Rope from './Rope.astro'
+import Picture from './Picture.astro'
+import type { Item } from '../lib/shelf'
+
+interface Props {
+  label: string
+  /** ロープの左上に出すジャンル名 */
+  genre?: string
+  items: Item[]
+  /** 鳥がとまりたい左右の位置（0〜1）。写真のあいだで一番近いところにとまる */
+  at?: number
+  /** 端に Works への札を吊るす */
+  more?: boolean
+}
+
+const { label, genre, items, at = 0.64, more } = Astro.props
+---
+
+<Rope label={label} heading={genre} at={at}>
+  {items.map((item) => (
+    <li class:list={{ tag: !item.photo && !item.art }}>
+      {(item.photo || item.art) && (
+        <Picture item={item} />
+      )}
+      <a class="name" href={item.href}>{item.name}</a>
+      <p>{item.note}</p>
+      {item.links && <a class="more" href={item.links[0].href}>{item.links[0].label}</a>}
+    </li>
+  ))}
+  {more && (
+    <li class="tag go">
+      <a class="name" href="/works/">Works</a>
+      <p>リリース日や使ったものはこちら</p>
+    </li>
+  )}
+</Rope>
+
+<style>
+  li > :global(.photo) { margin-bottom: 1rem; }
+  /* 写真のない小さい札 */
+  .tag { align-self: flex-start; width: calc(var(--card) * 0.72); padding: 26px 14px 18px; }
+  .name { display: inline-block; font-family: var(--display-font); font-weight: 700; letter-spacing: -0.02em; font-size: 1.45rem; line-height: 1.3; text-decoration: none; }
+  .go { background: var(--text-color); color: var(--bg-color); }
+  .tag .name { font-size: 1.15rem; overflow-wrap: anywhere; }
+  /* 写真を押しても作品名のリンクが開くように、札全体に広げる */
+  .name::after { content: ''; position: absolute; inset: 0; }
+  .name:hover { text-decoration: underline; }
+  p { font-size: 0.9rem; line-height: 1.6; word-break: auto-phrase; }
+  .more { position: relative; z-index: 1; font: 600 1rem/1.6 var(--display-font); }
+</style>

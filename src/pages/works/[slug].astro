@@ -1,8 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content'
-import Base from '../../layouts/Base.astro'
+import Site from '../../layouts/Site.astro'
+import Rope from '../../components/Rope.astro'
 import Pray from '../../components/Pray.astro'
 import { workImage } from '../../lib/site'
+import { newest } from '../../lib/shelf'
 
 export async function getStaticPaths() {
   const works = await getCollection('works')
@@ -10,49 +12,97 @@ export async function getStaticPaths() {
 }
 
 const { work } = Astro.props
-const { Content } = await render(work)
-const tags = work.data.tags.split(' ').filter(Boolean)
+const { title, description, image, date } = work.data
+const { Content, headings, remarkPluginFrontmatter } = await render(work)
+const gallery: { src: string; alt: string }[] = remarkPluginFrontmatter.gallery ?? []
+
+// くわしいページがある作品を、Works と同じ順でたどる
+const pages = newest.filter((item) => item.href.startsWith('/works/'))
+const index = pages.findIndex((item) => item.href === `/works/${work.id}/`)
+const item = pages[index]
+const next = pages[(index + 1) % pages.length]
+// 使ったものは本文にくわしく書いてあるので、ここでは出さない
+const specs = Object.entries({ 公開: date.split('-').map(Number).join('.'), ...item?.specs }).filter(([key]) => key !== '使ったもの')
+
+// 題名が長くても1行に収まる大きさにする（英数字は約0.56文字分の幅）
+const width = [...title].reduce((sum, c) => sum + (c < '\u0100' ? 0.56 : 1), 0)
+const glyphs = [title, next.name, ...headings.map((h) => h.text)].join('')
 ---
 
-<Base title={work.data.title} description={work.data.description}>
-  <div class="titlewrap">
-    <img class="titleimage" src={workImage(work.data.image)} alt={`${work.data.title}のサムネイル`} />
-    <div class="titleinfo">
-      <h1>{work.data.title}</h1>
-      <div>
-        <p><span>{work.data.date}</span></p>
-        <p>{tags.map((t) => <span>{t} </span>)}</p>
-      </div>
+<Site title={title} description={description} glyphs={glyphs} tone="works">
+  <main data-tone="works">
+    <h1 data-perch={title.replace(/（.*/, '').length - 1} data-at="0.5" data-face="left" style={`--fit: ${(80 / width).toFixed(2)}vw`}>{title}</h1>
+    <img class="cover" src={workImage(image)} alt="" />
+    <div class="column">
+      <aside>
+        <dl>
+          {specs.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+        </dl>
+        {item?.links && <p class="links">{item.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
+      </aside>
+      <article class="prose"><Content /></article>
     </div>
-  </div>
-  <article class="content">
-    <Content />
-  </article>
-  <Pray name={`works/${work.id}`} />
-</Base>
+
+    {gallery.length > 0 && (
+      <Rope label={`${title}の画像`} heading="Gallery" at={0.5}>
+        {gallery.map(({ src, alt }) => (
+          <li class="shot"><a href={src}><img src={src} alt="" loading="lazy" /><span>{alt}</span></a></li>
+        ))}
+      </Rope>
+    )}
+
+    <Pray name={`works/${work.id}`} />
+
+    <a class="next" href={next.href}>
+      <span class="branch" data-rail="0.84"></span>
+      <span>次の作品</span>
+      <strong>{next.name}</strong>
+    </a>
+  </main>
+</Site>
 
 <style>
-  .titlewrap { padding: 3rem 1rem 0; position: relative; margin-bottom: 1rem; }
-  .titleimage { border-radius: 2rem; box-shadow: 20px 20px 60px var(--shadow-color); width: 100%; }
-  .titleinfo {
-    background-color: color-mix(in srgb, var(--bg-color) 90%, transparent);
-    padding: 1rem;
-    position: absolute;
-    bottom: 0;
-    right: 1rem;
-    border-radius: 2rem 0 1.8rem 0;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .titleinfo h1 { font-size: 1.6rem; letter-spacing: 0.1rem; padding: 0.6rem 1rem 0.4rem 0; border-right: 1px solid var(--text-color); }
-  .titleinfo span { font-size: 0.85em; letter-spacing: 0.2em; }
-  .titleinfo p { line-height: 1.5; }
+  h1 { padding: 34svh var(--gutter) 9svh; font: 700 min(20vw, 34svh, var(--fit))/1 var(--display-font); letter-spacing: -0.02em; white-space: nowrap; }
+  /* 旧サイトから引き継いだ、右下に大きくぼかした影。画面の写真を展示物のように背景から切り離す（ダークでは出さない） */
+  main { --shadow: 20px 20px 60px light-dark(rgb(18 34 52 / 0.24), transparent); }
+  .cover { width: calc(100% - 2 * var(--gutter)); margin: 0 var(--gutter); max-height: 80svh; object-fit: cover; box-shadow: var(--shadow); }
+
+  /* 基本情報と本文。画面の中央の1列に置く */
+  .column { width: min(100% - 2 * var(--gutter), 43rem); margin: 0 auto; padding: 12svh 0 6svh; }
+  aside { margin-bottom: 4.5rem; }
+  dl { display: flex; flex-wrap: wrap; gap: 1.25rem 2.75rem; margin: 0; line-height: 1.6; }
+  dt { font-size: 0.85rem; }
+  dd { margin: 0; font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.75rem; font: 600 1.35rem/1.6 var(--display-font); }
+
+  .prose { font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 2; line-break: strict; }
+  .prose :global(p), .prose :global(li) { text-wrap: pretty; word-break: auto-phrase; overflow-wrap: anywhere; }
+  .prose :global(p + p), .prose :global(ul + p), .prose :global(p + ul) { margin-top: 1.25em; }
+  .prose :global(:is(h2, h3, h4)) { font-family: var(--display-font); font-weight: 700; line-height: 1.4; }
+  .prose :global(h2) { margin: 9.5rem 0 1.5rem; font-size: clamp(1.75rem, 3vw, 2.75rem); }
+  .prose :global(h3) { margin: 3.5rem 0 1rem; font-size: 1.5rem; }
+  .prose :global(h4) { margin: 2.5rem 0 0.75rem; font-size: 1.15rem; }
+  .prose :global(li) { position: relative; padding-left: 1.4em; }
+  .prose :global(li + li) { margin-top: 0.4em; }
+  .prose :global(li::before) { content: ''; position: absolute; left: 0; top: 0.95em; width: 0.8em; height: 3px; background: var(--main-color); }
+  .prose :global(img) { max-height: 60svh; width: auto; margin-top: 2rem; box-shadow: var(--shadow); }
+  .prose :global(.imagealt) { display: block; font-size: 0.85rem; line-height: 1.6; margin-top: 1.5rem; }
+
+  .shot { width: auto; align-self: flex-start; box-shadow: var(--shadow); will-change: transform; }
+  .shot a { display: block; text-decoration: none; }
+  .shot img { width: auto; max-width: min(72vw, 900px); max-height: min(62svh, 620px); }
+  .shot span { display: block; width: 0; min-width: 100%; margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; word-break: auto-phrase; }
+
+  .next { position: relative; display: block; margin-top: 16svh; padding: 2rem var(--gutter) 0; text-decoration: none; }
+  .next .branch { position: absolute; inset: 0 0 auto var(--gutter); height: 7px; background: var(--main-color); }
+  .next strong { display: block; font: 700 clamp(2.5rem, 7vw, 6rem)/1.15 var(--display-font); letter-spacing: -0.02em; }
+  .next:hover strong { text-decoration: underline; text-decoration-thickness: 4px; }
 
   @media (max-width: 764px) {
-    .titlewrap { padding: 2rem 0 0; }
-    .titleimage { border-radius: 1rem 1rem 0 0; }
-    .titleinfo { position: static; border-radius: 0 0 1rem 1rem; box-shadow: 20px 20px 60px var(--shadow-color); }
-    .titleinfo h1 { font-size: 1.3rem; border-right-width: 2px; }
+    main { --shadow: 12px 12px 36px light-dark(rgb(18 34 52 / 0.24), transparent); }
+    h1 { padding-block: 30svh 6svh; }
+    .column { padding-top: 7svh; }
+    aside { margin-bottom: 3rem; }
+    .prose :global(h2) { margin-top: 8.5rem; }
   }
 </style>

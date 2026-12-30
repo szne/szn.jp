@@ -15,7 +15,23 @@ function remarkWorks() {
     }
     if (node.children) for (const child of [...node.children]) walk(child, node)
   }
-  return (tree) => walk(tree, null)
+  return (tree, file) => {
+    // "# Gallery" から次の "#" までの画像は、本文から抜いてロープに吊るす（src/pages/works/[slug].astro）
+    const from = tree.children.findIndex((n) => n.type === 'heading' && n.depth === 1 && n.children[0]?.value === 'Gallery')
+    if (from >= 0) {
+      const next = tree.children.findIndex((n, i) => i > from && n.type === 'heading' && n.depth === 1)
+      const section = tree.children.splice(from, (next < 0 ? tree.children.length : next) - from)
+      file.data.astro.frontmatter.gallery = section
+        .flatMap((n) => n.children ?? [])
+        .filter((n) => n.type === 'image')
+        .map((n) => ({ src: '/works/' + n.url, alt: n.alt ?? '' }))
+    }
+    // 大きい見出しには鳥がとまれる
+    for (const n of tree.children) {
+      if (n.type === 'heading' && n.depth === 1) n.data = { hProperties: { 'data-perch': 1, 'data-at': 0.5, 'data-face': 'left' } }
+    }
+    walk(tree, null)
+  }
 }
 
 export default defineConfig({

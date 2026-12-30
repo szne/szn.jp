@@ -24,10 +24,6 @@ tags: '#app #ios'
 
 アカウント登録は不要で、タスクも位置情報も端末の外には送りません。
 
-[App Store](https://apps.apple.com/jp/app/id6845651411)
-
-[公式サイト・サポート（hansho.szn.jp）](https://hansho.szn.jp/)
-
 ## 主な機能
 
 - 締切30分前からロック画面とDynamic Islandでカウントダウン

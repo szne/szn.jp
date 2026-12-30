@@ -1,0 +1,128 @@
+---
+import '../styles/site.css'
+import { bodyPath, VIEW, STROKE } from '../scripts/bird-shape.js'
+import Contact from '../components/Contact.astro'
+import { siteName, description as siteDescription } from '../lib/site'
+
+interface Props {
+  title?: string
+  description?: string
+  /** 見出し用フォントで出す日本語。必要な字だけを読み込む（英数字はいつも全部入る） */
+  glyphs: string
+  /** 開いた直後の配色。以降は鳥のいる区画の data-tone に合わせて変わる */
+  tone?: 'home' | 'works'
+}
+
+const { title, description = siteDescription, glyphs, tone = 'home' } = Astro.props
+const fullTitle = title ? `${title} | ${siteName}` : siteName
+const canonical = new URL(Astro.url.pathname, Astro.site).toString()
+const ogImage = new URL('/og.png', Astro.site).toString()
+const ascii = Array.from({ length: 94 }, (_, i) => String.fromCharCode(33 + i)).join('') + '©–'
+const japanese = [...new Set(glyphs.replace(/[\s!-~]/g, ''))].sort().join('')
+const fontUrl = (family: string, text: string) =>
+  `https://fonts.googleapis.com/css2?family=${family}&display=block&text=${encodeURIComponent(text)}`
+---
+
+<!doctype html>
+<html lang="ja" data-tone={tone}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-icon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme')
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+      } catch {}
+      // ページが重なって切り替わる間、前のページから来た鳥だけは別に扱う（bird.js）
+      addEventListener('pagereveal', (e) => {
+        if (!e.viewTransition) return
+        const bird = document.querySelector('.bird.is-pinned')
+        if (bird) bird.style.viewTransitionName = 'bird'
+        window.revealing = e.viewTransition.finished.catch(() => {}).then(() => { if (bird) bird.style.viewTransitionName = '' })
+      })
+    </script>
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }</style>
+    <link rel="expect" href="#bird" blocking="render" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontUrl('Josefin+Sans:wght@600;700', ascii)} />
+    {japanese && <link rel="stylesheet" href={fontUrl('Zen+Kaku+Gothic+New:wght@700', japanese)} />}
+  </head>
+  <body>
+    <div class="stage">
+      <header>
+        <a class="home" href="/">{siteName}</a>
+        <a href="/about/">About</a>
+        <a href="/works/">Works</a>
+        <button type="button" data-theme-toggle aria-label="ライトとダークを切り替える">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+        </button>
+      </header>
+      <slot />
+
+      <Contact />
+
+      <a class="bird" id="bird" href="/" tabindex="-1" aria-hidden="true">
+        <svg viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} width={VIEW.w} height={VIEW.h} stroke-width={STROKE}>
+          <path class="bird-wing" />
+          <path class="bird-body" d={bodyPath()} />
+        </svg>
+      </a>
+      <script is:inline>
+        // 前のページにいた鳥を、最初の描画から同じ位置に出しておく
+        try {
+          const from = JSON.parse(sessionStorage.getItem('bird'))
+          if (from && Date.now() - from.at < 10000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const bird = document.getElementById('bird')
+            bird.style.transform = from.css
+            bird.classList.add('is-pinned', 'is-ready')
+            if (from.homing) bird.classList.add('is-over')
+          }
+        } catch {}
+      </script>
+    </div>
+    <script>
+      import '../scripts/bird.js'
+    </script>
+  </body>
+</html>
+
+<style>
+  .stage { position: relative; overflow-x: clip; }
+
+  /* すりガラスのヘッダー。鳥や写真はこの後ろを通る */
+  header {
+    position: fixed; z-index: 3; inset: 0 0 auto; height: var(--header); display: flex; align-items: center; gap: 1.75rem; padding: 10px var(--gutter) 0;
+    font: 600 1.1rem/1 var(--display-font);
+    background: color-mix(in srgb, var(--bg-color) 55%, transparent);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+  }
+  header a { text-decoration: none; padding: 0.75rem 0 0.5rem; }
+  header a:hover { text-decoration: underline; }
+  header .home { margin-right: auto; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; transition: opacity 0.3s; }
+  header .home:hover { text-decoration: none; }
+  header.is-quiet .home:not(:focus-visible) { opacity: 0; }
+  header button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+
+  /* 鳥。位置と大きさは bird.js が transform で決める */
+  .bird { position: absolute; z-index: 2; top: 0; left: 0; transform-origin: 0 0; visibility: hidden; -webkit-tap-highlight-color: transparent; }
+  .bird.is-over { z-index: 4; }
+  .bird.is-pinned { position: fixed; }
+  .bird.is-ready { visibility: visible; }
+  .bird svg { display: block; overflow: visible; fill: none; stroke: var(--main-color); }
+  .bird-wing { opacity: 0; }
+</style>
