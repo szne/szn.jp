@@ -1,0 +1,42 @@
+---
+// 押すと🙏が湧くボタン（https://github.com/szne/pray-button のコピーを public/js/ に置いている）。
+// name（数の key）を増やしたら、pray-button リポジトリの demo/wrangler.jsonc の KEYS にも足してデプロイする。
+interface Props { name: string }
+const { name } = Astro.props
+---
+
+<pray-button class="pray" api="/pray" key={name}>
+  <button type="button" aria-label="🙏を送る">
+    <span aria-hidden="true">🙏</span>
+    <span class="count" data-pray-count></span>
+  </button>
+  <p role="status"><span data-pray-after="20" hidden>ありがとうございます！</span></p>
+</pray-button>
+<script is:inline src="/js/pray-button.js" defer></script>
+
+<style>
+  .pray { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 3rem 0; }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.7rem 1.6rem;
+    border: 0.15rem solid var(--main-color);
+    border-radius: 99px;
+    background: none;
+    color: var(--text-color);
+    font: 700 1rem var(--body-font);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.1s, background-color 0.3s;
+  }
+  button:hover { background-color: color-mix(in srgb, var(--main-color) 20%, transparent); }
+  button:active { transform: scale(0.94); }
+  button:focus-visible { outline: 2px solid var(--text-color); outline-offset: 3px; }
+  button span { font-size: 1.1rem; }
+  .count { font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
+  .count:empty { display: none; }
+  p { min-height: 1.9em; }
+</style>

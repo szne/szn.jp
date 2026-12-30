@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
+import Pray from '../../components/Pray.astro'
 import { workImage } from '../../lib/site'
 
 export async function getStaticPaths() {
@@ -27,6 +28,7 @@ const tags = work.data.tags.split(' ').filter(Boolean)
   <article class="content">
     <Content />
   </article>
+  <Pray name={`works/${work.id}`} />
 </Base>
 
 <style>
