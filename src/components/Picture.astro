@@ -24,6 +24,6 @@ const { item } = Astro.props as { item: Item }
   .photo :global(.pray button) { width: 100%; height: 100%; flex-direction: column; justify-content: center; gap: 0; padding: 0; border: 0; border-radius: 0; background: #79bde9; color: #122234; font-size: 1rem; }
   .photo :global(.pray button:hover) { background: #92caee; }
   .photo :global(.pray button span:first-child) { font-size: calc(var(--card) * 0.42); line-height: 1.2; }
-  .photo :global(.pray p) { display: none; }
+  .photo :global(:is(.pray p, .count)) { display: none; } /* 数はトップの🤝と同じなので、ここでは出さない */
   .plain { height: 100%; display: flex; align-items: flex-end; padding: 8%; background: #122234; color: #79bde9; font: 700 calc(var(--card) * 0.17)/1.1 var(--display-font); }
 </style>

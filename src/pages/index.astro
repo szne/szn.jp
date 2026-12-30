@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro'
 import Clothesline from '../components/Clothesline.astro'
+import Pray from '../components/Pray.astro'
 import { siteName } from '../lib/site'
 import { all, ropes } from '../lib/shelf'
 
@@ -19,6 +20,7 @@ const glyphs = ['はじめまして、suzuneと申します。', '作ったも�
         <p class="hello"><span data-perch="5" data-at="0.55" data-face="left">はじめまして、</span><span>suzuneと申します。</span></p>
         <p>デザイン、フロントエンド開発、映像作成を少しだけ経験していて、最近はiPhoneアプリを作っています。</p>
         <p>名前は、短いドメインに憧れて取得した「szn.jp」が由来です。全部小文字なので、名前を打っていてたまに嫌な感じがします。</p>
+        <Pray name="szn.jp" emoji="🤝" />
       </div>
     </section>
 
@@ -50,6 +52,9 @@ const glyphs = ['はじめまして、suzuneと申します。', '作ったも�
   .intro .hello { max-width: none; margin-bottom: 1.1em; font-size: clamp(1.6rem, 5.4vw, 6rem); line-height: 1.5; letter-spacing: 0; }
   .hello span { display: inline-block; }
   .intro p + p + p { margin-top: 1.25em; }
+  .intro :global(.pray) { flex-flow: row wrap; margin-top: 2.5rem; padding: 0; }
+  .intro :global(.pray button) { padding: 0.5rem 1.5rem; font: 700 1.35rem var(--display-font); }
+  .intro :global(.pray button span:first-child) { font-size: 1.9rem; line-height: 1.3; }
 
   /* ―― 作ったもの ――。線は止まり木と同じ太さで、鳥は右の線にとまる */
   .divider { display: flex; align-items: center; gap: clamp(1rem, 3vw, 3rem); padding: 38svh 0 10svh; font-size: clamp(2.5rem, 6.5vw, 6rem); white-space: nowrap; }

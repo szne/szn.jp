@@ -2,7 +2,6 @@
 import { getCollection, render } from 'astro:content'
 import Site from '../../layouts/Site.astro'
 import Rope from '../../components/Rope.astro'
-import Pray from '../../components/Pray.astro'
 import { workImage } from '../../lib/site'
 import { newest } from '../../lib/shelf'
 
@@ -50,8 +49,6 @@ const glyphs = [title, next.name, ...headings.map((h) => h.text)].join('')
         ))}
       </Rope>
     )}
-
-    <Pray name={`works/${work.id}`} />
 
     <a class="next" href={next.href}>
       <span class="branch" data-rail="0.84"></span>

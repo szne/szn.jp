@@ -1,13 +1,13 @@
 ---
-// 押すと🙏が湧くボタン（https://github.com/szne/pray-button のコピーを public/js/ に置いている）。
+// 押すと絵文字が湧くボタン（https://github.com/szne/pray-button のコピーを public/js/ に置いている）。
 // name（数の key）を増やしたら、pray-button リポジトリの demo/wrangler.jsonc の KEYS にも足してデプロイする。
-interface Props { name: string }
-const { name } = Astro.props
+interface Props { name: string; emoji?: string }
+const { name, emoji = '🙏' } = Astro.props
 ---
 
-<pray-button class="pray" api="/pray" key={name}>
-  <button type="button" aria-label="🙏を送る">
-    <span aria-hidden="true">🙏</span>
+<pray-button class="pray" api="/pray" key={name} emoji={emoji}>
+  <button type="button" aria-label={`${emoji}を送る`}>
+    <span aria-hidden="true">{emoji}</span>
     <span class="count" data-pray-count></span>
   </button>
   <p role="status"><span data-pray-after="20" hidden>ありがとうございます！</span></p>

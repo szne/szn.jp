@@ -281,6 +281,8 @@ let ready = false // 最初に飛び立つまでは、とまる場所を選び�
 
 function pick() {
   const top = view()
+  // ページの一番上では、次にとまる場所が見えていても最初の見出しへ
+  if (top < 40) return 0
   const line = top + innerHeight * 0.78
   let index = 0
   perches.forEach((p, i) => {
