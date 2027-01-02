@@ -6,7 +6,7 @@ import Pray from '../components/Pray.astro'
 import { siteName } from '../lib/site'
 import { all, ropes } from '../lib/shelf'
 
-const glyphs = ['はじめまして、suzuneと申します。', '作ったもの', '作品をすべて見る', '、。，．', ...ropes.map((l) => l.genre), ...all.map((i) => i.name)].join('')
+const glyphs = ['はじめまして、すずねと申します。', '作ったもの', '作品をすべて見る', '、。，．', ...ropes.map((l) => l.genre), ...all.map((i) => i.name)].join('')
 // data-perch は鳥がとまる文字の番号、data-at はその文字の中の左右の位置（0〜1）。-narrow はスマホの幅のとき
 ---
 
@@ -18,7 +18,7 @@ const glyphs = ['はじめまして、suzuneと申します。', '作ったも�
 
     <section class="intro" data-tone="home">
         <div>
-        <p class="hello"><span data-perch="5" data-at="0.55" data-face="left">はじめまして、</span><span>suzuneと申します。</span></p>
+        <p class="hello"><span data-perch="5" data-at="0.55" data-face="left">はじめまして、</span><span>すずねと申します。</span></p>
         <p>デザイン、フロントエンド開発、映像作成を少しだけ経験していて、最近はiPhoneアプリを作っています。</p>
         <p>名前は、短いドメインに憧れて取得した「szn.jp」が由来です。全部小文字なので、名前を打っていてたまに嫌な感じがします。</p>
         <Pray name="szn.jp" emoji="🤝" />
