@@ -103,10 +103,26 @@ const fontUrl = (family: string, text: string) =>
 <style>
   .stage { position: relative; overflow-x: clip; }
 
+  /* iPhone の Safari ではステータスバーの裏にもページが見えるので、画面のすぐ上を背景色の帯で塞ぐ。
+     fixed や sticky はそこに描かれないため、スクロールと同じだけ動かして付いていかせる */
+  @supports (animation-timeline: scroll()) {
+    .stage::before {
+      content: ''; position: absolute; z-index: 3; inset: -120px 0 auto; height: 122px; background: var(--bg-color); pointer-events: none;
+      animation: follow-scroll linear both; animation-timeline: scroll(root); animation-range: 0px 100000px;
+    }
+  }
+  @keyframes follow-scroll { to { transform: translateY(100000px); } }
+
   /* すりガラスのヘッダー。鳥や写真はこの後ろを通る */
   header {
-    position: fixed; z-index: 3; inset: 0 0 auto; height: var(--header); display: flex; align-items: center; gap: 1.75rem; padding: 10px var(--gutter) 0;
+    position: fixed; z-index: 3; inset: calc(-1 * var(--above)) 0 auto; height: calc(var(--above) + var(--header)); display: flex; align-items: center; gap: 1.75rem; padding: calc(var(--above) + 10px) var(--gutter) 1px;
     font: 600 1.1rem/1 var(--display-font);
+    /* iPhone の Safari は固定ヘッダーの色でステータスバーの裏を塗るが、途中で配色が変わると前の色が残る。
+       画面より背の高い要素は対象から外れるので、箱を上に伸ばしておく */
+    --above: 120lvh;
+  }
+  header::before {
+    content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: var(--header);
     background: color-mix(in srgb, var(--bg-color) 55%, transparent);
     -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     border-bottom: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
