@@ -294,7 +294,7 @@ function pick() {
 }
 
 /** ページの最初の見出しが見えているか。その間はヘッダーに呼ばれても動かない */
-const atTop = (index = current) => index === 0 && perches[0].y > view() + header.offsetHeight
+const atTop = (index = current) => index === 0 && perches[0].y > view() + header.getBoundingClientRect().bottom
 
 function choose() {
   if (!ready) return
