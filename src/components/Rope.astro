@@ -1,7 +1,8 @@
 ---
 // 洗濯ロープ1本。中身は <li> で、1つずつ洗濯ばさみで吊るされる。動きは scripts/clothesline.js
 interface Props {
-  label: string
+  /** ないときは飾りとして扱い、読み上げやキー操作から外す */
+  label?: string
   /** ロープの左上に出す見出し */
   heading?: string
   /** 鳥がとまりたい左右の位置（0〜1）。吊るしたもののあいだで一番近いところにとまる */
@@ -10,10 +11,10 @@ interface Props {
 const { label, heading, at = 0.64 } = Astro.props
 ---
 
-<section class="line" data-line={at} aria-label={label}>
+<section class="line" data-line={at} aria-label={label} aria-hidden={label ? undefined : 'true'}>
   {heading && <h2>{heading}</h2>}
   <svg class="rope" aria-hidden="true"><path /></svg>
-  <ul tabindex="0" aria-label={label}><slot /></ul>
+  <ul tabindex={label ? 0 : undefined} aria-label={label}><slot /></ul>
 </section>
 
 <style is:global>

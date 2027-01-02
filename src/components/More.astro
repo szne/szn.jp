@@ -1,0 +1,36 @@
+---
+// 「More→」の札を1文字ずつ吊るしたロープ。Works へのリンク
+import Rope from './Rope.astro'
+---
+
+<div class="more">
+  <Rope at={0.24}>
+    {[...'More'].map((letter) => <li><span>{letter}</span></li>)}
+    <li class="go"><svg viewBox="0 0 100 100"><path d="M8 50H88M54 16 88 50 54 84" /></svg></li>
+  </Rope>
+  <a href="/works/">作品をすべて見る</a>
+</div>
+
+<style>
+  .more { --tile: clamp(60px, 5.2vw, 84px); --space: clamp(10px, 0.9vw, 14px); --below: 3rem; position: relative; margin-top: calc(-9svh - 20px); padding-bottom: var(--below); text-align: center; }
+  .more :global(.line) { --rope-top: 140px; margin-bottom: 0; }
+  .more :global(.line ul) { gap: var(--space); padding-bottom: 68px; }
+  .more :global(.line li) { width: var(--tile); aspect-ratio: 4 / 5; padding: 0; display: grid; place-items: center; background: #79bde9; color: #122234; }
+  .more :global(.line li::before), .more :global(.line li::after) { width: 8px; height: 36px; top: -24px; }
+  .more :global(.line li.go) { background: #f3aa56; }
+  span { font: 700 calc(var(--tile) * 0.82)/1 var(--display-font); }
+  svg { width: 54%; margin-top: 16%; fill: none; stroke: currentColor; stroke-width: 15; transition: translate 0.25s; }
+  a { font: 700 1.05rem/1.6 var(--display-font); text-underline-offset: 0.3em; }
+  /* 札のどこを押しても開くように、リンクを札全体に広げる */
+  a::after { content: ''; position: absolute; top: 120px; bottom: var(--below); left: 50%; width: calc(var(--tile) * 5 + var(--space) * 4); translate: -50%; }
+  .more:has(a:hover) svg, .more:has(a:focus-visible) svg { translate: 14% 0; }
+
+  @media (max-width: 764px) {
+    .more { --tile: 48px; --space: 9px; margin-top: calc(-4svh - 20px); }
+    .more :global(.line) { --rope-top: 105px; }
+    .more :global(.line li::before), .more :global(.line li::after) { width: 6px; height: 30px; top: -21px; }
+    .more :global(.line ul) { padding-bottom: 54px; }
+    a::after { top: 85px; }
+  }
+  @media (prefers-reduced-motion: reduce) { svg { transition: none; } }
+</style>
