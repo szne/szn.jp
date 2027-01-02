@@ -21,7 +21,8 @@
   --main-color: #79bde9;
 }
 :root.no-fade { transition: none; }
-:root[data-theme='light'] { color-scheme: light; }
+/* only がないと、システムがダークのとき Safari 27.3 以降がページを自動で暗くする（Adaptive Dark Mode） */
+:root[data-theme='light'] { color-scheme: light only; }
 :root[data-theme='dark'] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
