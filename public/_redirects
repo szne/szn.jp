@@ -9,4 +9,8 @@
 /works/hieda/         /works/soranda/  301
 /works/hieda/*        /works/soranda/:splat  301
 
+# Renamed article.
+/works/suzune-2026   /works/suzune-2027/  301
+/works/suzune-2026/  /works/suzune-2027/  301
+
 # Short links: /<slug>  <target>  302

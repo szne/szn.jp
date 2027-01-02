@@ -1,8 +1,8 @@
 ---
-title: "suzune 2026"
+title: "suzune 2027"
 description: '改名とサイトのリニューアル'
-image: 'suzune-2026/cover.jpg'
-date: '2026-12-31'
+image: 'suzune-2027/cover.jpg'
+date: '2027-01-01'
 tags: '#web #design'
 ---
 
@@ -46,10 +46,10 @@ suzune（旧 szne）のホームページです。
 
 # Gallery
 
-![パソコンから見た際のトップページ](suzune-2026/top.webp)
+![パソコンから見た際のトップページ](suzune-2027/top.webp)
 
-![パソコンから見た際の作品紹介ページ](suzune-2026/works.webp)
+![パソコンから見た際の作品紹介ページ](suzune-2027/works.webp)
 
-![ダークモードでの自己紹介ページ](suzune-2026/about-dark.webp)
+![ダークモードでの自己紹介ページ](suzune-2027/about-dark.webp)
 
-![スマホ画面から見たトップページ](suzune-2026/phone.webp)
+![スマホ画面から見たトップページ](suzune-2027/phone.webp)
