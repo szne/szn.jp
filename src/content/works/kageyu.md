@@ -1,8 +1,8 @@
 ---
 title: "Kageyu"
 description: '道路を車線単位で記録した地図'
-image: 'kageyu/cover.jpg'
-date: '2026-12-31'
+image: 'kageyu/header.svg'
+date: '2027-01-02'
 tags: '#web #map'
 ---
 
