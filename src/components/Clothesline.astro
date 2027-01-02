@@ -10,11 +10,9 @@ interface Props {
   items: Item[]
   /** 鳥がとまりたい左右の位置（0〜1）。写真のあいだで一番近いところにとまる */
   at?: number
-  /** 端に Works への札を吊るす */
-  more?: boolean
 }
 
-const { label, genre, items, at = 0.64, more } = Astro.props
+const { label, genre, items, at = 0.64 } = Astro.props
 ---
 
 <Rope label={label} heading={genre} at={at}>
@@ -28,12 +26,6 @@ const { label, genre, items, at = 0.64, more } = Astro.props
       {item.links && <a class="more" href={item.links[0].href}>{item.links[0].label}</a>}
     </li>
   ))}
-  {more && (
-    <li class="tag go">
-      <a class="name" href="/works/">Works</a>
-      <p>リリース日や使ったものはこちら</p>
-    </li>
-  )}
 </Rope>
 
 <style>
@@ -41,7 +33,6 @@ const { label, genre, items, at = 0.64, more } = Astro.props
   /* 写真のない小さい札 */
   .tag { align-self: flex-start; width: calc(var(--card) * 0.72); padding: 26px 14px 18px; }
   .name { display: inline-block; font-family: var(--display-font); font-weight: 700; letter-spacing: -0.02em; font-size: 1.45rem; line-height: 1.3; text-decoration: none; }
-  .go { background: var(--text-color); color: var(--bg-color); }
   .tag .name { font-size: 1.15rem; overflow-wrap: anywhere; }
   /* 写真を押しても作品名のリンクが開くように、札全体に広げる */
   .name::after { content: ''; position: absolute; inset: 0; }

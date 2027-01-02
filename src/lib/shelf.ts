@@ -1,5 +1,5 @@
 // 作品の一覧。トップのロープと、Works のくわしい表の両方に出る。
-// 作品を足すときは、合うジャンルの items に1つ足すだけ。並び順は、ロープではこの順、Works では date の新しい順。
+// 作品を足すときは、合うジャンルの items に1つ足すだけ。ジャンルは、使う場所ではなく作ったものの中身で分ける。並び順は、ロープではこの順、Works では date の新しい順。
 // 写真は縦横比 4:5。アプリはアイコンの絵を同じ比率の icon.svg にして載せる。画像がないものは art で絵を指定する（src/components/Picture.astro に描いてある）。
 // photo も art もなければ、ロープでは名前だけの小さい札になる。
 export interface Item {
@@ -19,7 +19,7 @@ export interface Item {
 
 export const lines: { genre: string; items: Item[] }[] = [
   {
-    genre: 'アプリ',
+    genre: 'ツール',
     items: [
       {
         name: '半鐘',
@@ -68,7 +68,7 @@ export const lines: { genre: string; items: Item[] }[] = [
     ],
   },
   {
-    genre: 'Web・デザイン',
+    genre: 'データ・コード',
     items: [
       {
         name: 'Kageyu',
@@ -84,16 +84,6 @@ export const lines: { genre: string; items: Item[] }[] = [
         ],
       },
       {
-        name: 'suzune 2027',
-        note: '改名とサイトのリニューアル',
-        href: '/works/suzune-2027/',
-        photo: '/works/suzune-2027/photo.jpg',
-        date: '2027-01-01',
-        about: 'szne から suzune に改名して、このサイトもリニューアルしました。ロゴは鳥の部分だけを残しています。',
-        specs: { 種類: 'Webサイト、ロゴ', 使ったもの: 'Astro, Cloudflare Workers' },
-        links: [{ label: 'GitHub', href: 'https://github.com/szne/szn.jp' }],
-      },
-      {
         name: 'pray-button',
         note: '押すと🙏が湧くボタン',
         href: 'https://pray.szn.jp',
@@ -102,6 +92,29 @@ export const lines: { genre: string; items: Item[] }[] = [
         about: 'サイトに貼るだけで、押すと画面の下から絵文字が湧くボタンです。何回でも押せます。',
         specs: { 種類: 'Webサイトの部品', 対応: 'JSファイル1つ、依存なし', 使ったもの: 'JavaScript', ライセンス: 'MIT' },
         links: [{ label: 'GitHub', href: 'https://github.com/szne/pray-button' }],
+      },
+      {
+        name: 'Nuxt 3 with Docker',
+        note: 'Nuxt 3の開発環境のひな形',
+        href: 'https://github.com/szne/Nuxt_3_with_docker',
+        date: '2022-03-11',
+        about: 'Docker ComposeでNuxt 3の開発環境を構築するものです。',
+        specs: { 種類: '開発環境のひな形', 使ったもの: 'Docker, Docker Compose' },
+      },
+    ],
+  },
+  {
+    genre: 'デザイン',
+    items: [
+      {
+        name: 'suzune 2027',
+        note: '改名とサイトのリニューアル',
+        href: '/works/suzune-2027/',
+        photo: '/works/suzune-2027/photo.jpg',
+        date: '2027-01-01',
+        about: 'szne から suzune に改名して、このサイトもリニューアルしました。ロゴは鳥の部分だけを残しています。',
+        specs: { 種類: 'Webサイト、ロゴ', 使ったもの: 'Astro, Cloudflare Workers' },
+        links: [{ label: 'GitHub', href: 'https://github.com/szne/szn.jp' }],
       },
       {
         name: 'szn.jp（旧）',
@@ -122,14 +135,6 @@ export const lines: { genre: string; items: Item[] }[] = [
         date: '2024-02-02',
         about: '没案にしていたスズメのアイコンのたたき台を、3年後に発掘して仕上げました。',
         specs: { 種類: 'ロゴ', 使ったもの: 'Adobe Illustrator' },
-      },
-      {
-        name: 'Nuxt 3 with Docker',
-        note: 'Nuxt 3の開発環境のひな形',
-        href: 'https://github.com/szne/Nuxt_3_with_docker',
-        date: '2022-03-11',
-        about: 'Docker ComposeでNuxt 3の開発環境を構築するものです。',
-        specs: { 種類: '開発環境のひな形', 使ったもの: 'Docker, Docker Compose' },
       },
     ],
   },

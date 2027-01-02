@@ -74,13 +74,15 @@ export class Clothesline {
     return this.sag * 4 * u * (1 - u) + this.load * Math.max(0, pull)
   }
 
-  /** 鳥がとまる場所。まん中寄りの、写真と写真のあいだを選ぶ */
+  /** 鳥がとまる場所。まん中寄りの、写真と写真のあいだを選ぶ。写真の左に鳥1羽ぶん空いていれば、希望の位置にそのままとまる */
   perch(origin) {
     const box = this.el.getBoundingClientRect()
     const gaps = this.cards.slice(1).map((c, i) => (c.left + this.cards[i].left) / 2 - this.strip.scrollLeft)
       .filter((x) => x > this.width * 0.2 && x < this.width * 0.8)
     const wish = this.width * Number(this.el.dataset.line)
-    const x = gaps.sort((a, b) => Math.abs(a - wish) - Math.abs(b - wish))[0] ?? wish
+    const first = this.cards[0]
+    const roomy = wish + 130 < first.left - first.card.offsetWidth / 2 - this.strip.scrollLeft
+    const x = roomy ? wish : gaps.sort((a, b) => Math.abs(a - wish) - Math.abs(b - wish))[0] ?? wish
     this.at = x / this.width
     this.draw()
     return {
