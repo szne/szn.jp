@@ -19,7 +19,7 @@ export interface Item {
 
 export const lines: { genre: string; items: Item[] }[] = [
   {
-    genre: 'ツール',
+    genre: 'ツール・サービス',
     items: [
       {
         name: '半鐘',
@@ -76,8 +76,8 @@ export const lines: { genre: string; items: Item[] }[] = [
         href: '/works/kageyu/',
         photo: '/works/kageyu/photo.jpg',
         date: '2027-01-02',
-        about: '航空写真や交通規制情報から、車線や矢印、交差点内のつながりまで入った道路図面を自動で作り、ブラウザで見られる地図にしました。いまは東京駅・日本橋周辺のベータ版です。',
-        specs: { 種類: 'Web地図、道路データ', 対応: 'OpenDRIVE 1.9', 使ったもの: 'Python, JavaScript, PyTorch, Cloudflare Workers', ライセンス: 'ODbL 1.0（図面）' },
+        about: '航空写真や交通規制情報から、車線や矢印、交差点内のつながりまで入った道路図面を自動で作っています。いまはベータ版で、日本の道路のレプリカと呼べるくらいにするのが目標です。',
+        specs: { 種類: '道路データ、Web地図', 対応: 'OpenDRIVE 1.9', 使ったもの: 'Python, JavaScript, PyTorch, Cloudflare Workers', ライセンス: 'ODbL 1.0（図面）' },
         links: [
           { label: 'kageyu.szn.jp', href: 'https://kageyu.szn.jp/' },
           { label: 'GitHub', href: 'https://github.com/szne/kageyu' },
